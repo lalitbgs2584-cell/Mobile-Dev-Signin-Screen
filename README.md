@@ -1,56 +1,68 @@
-# Welcome to your Expo app 👋
+# React Native Sign In Assignment
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+This project is a React Native sign-in screen built with Expo and Expo Router. It recreates a clean mobile authentication UI with a centered brand mark, email and password inputs, a prominent sign-in button, and social login icons.
 
-## Get started
+## App Preview
 
-1. Install dependencies
+![Sign in screen](assets/screenshots/sign-in-screen.jpeg)
 
-   ```bash
-   npm install
-   ```
+## Features
 
-2. Start the app
+- Mobile-first sign-in screen built with React Native components
+- Safe area and keyboard-aware layout for better form usability
+- Email and password inputs with Ionicons-based field icons
+- Social sign-in icon row for Facebook, Google, and Instagram
+- Simple sign-in button interaction with success feedback
 
-   ```bash
-   npx expo start
-   ```
+## Tech Stack
 
-In the output, you'll find options to open the app in a
+- React Native
+- Expo
+- Expo Router
+- TypeScript
+- React Native Safe Area Context
+- Expo Vector Icons / Ionicons
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Project Structure
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```text
+src/
+  app/
+    _layout.tsx
+    index.tsx
+assets/
+  logo.png
+  screenshots/
+    sign-in-screen.jpeg
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Getting Started
 
-### Other setup steps
+1. Install dependencies:
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```bash
+npm install
+```
 
-## Learn more
+2. Start the Expo development server:
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+npm start
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+3. Run the app on a device or emulator:
 
-## Join the community
+```bash
+npm run android
+```
 
-Join our community of developers creating universal apps.
+You can also use:
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```bash
+npm run ios
+npm run web
+```
+
+## Main Screen
+
+The main UI lives in `src/app/index.tsx` and uses `SafeAreaView`, `KeyboardAvoidingView`, and `ScrollView` to keep the form accessible across different screen sizes and keyboard states.
