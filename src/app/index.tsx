@@ -1,98 +1,176 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import Icon from "@expo/vector-icons/Ionicons";
+import React, { useState } from "react";
+import { Image, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
+const App = () => {
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
+    <SafeAreaView style={styles.container}>
+      <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"}
+        keyboardVerticalOffset={40}
+        contentContainerStyle={styles.contentContainerStyle}
+        style={{ flex: 1 }}>
+        <ScrollView
+          contentContainerStyle={{ flexGrow: 1 }}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}>
+
+          <View style={styles.logoContainer}>
+            <Image
+              source={require('../../assets/logo.png')}
+              style={{
+                width: 150,
+                height: 150,
+              }}
+            />
+            <Text style={styles.title}>
+              Sign In
+            </Text>
+            <Text style={styles.subtitle}>Let's experience the joy of telecare AI.</Text>
+          </View>
+
+          <View style={{ marginTop: 30 }}>
+            <Text style={{ fontWeight: "bold" }}>Email Address</Text>
+            <View style={styles.inputContainer}>
+              <Icon
+                name='mail-outline'
+                size={20}
+                color="black"
+              />
+              <TextInput
+                value={email}
+                onChangeText={setEmail}
+                placeholder="Enter your email address"
+                style={styles.inputBox}
+              />
+            </View>
+            <View style={{ marginTop: 10 }}>
+              <Text style={{ fontWeight: "bold" }}>Password</Text>
+              <View style={styles.passwordContainer}>
+                <View style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  flex:1
+                }}>
+                  <Icon
+                    name='lock-closed-outline'
+                    size={20}
+                    color="black"
+                  />
+                  <TextInput
+                    value={password}
+                    onChangeText={setPassword}
+                    placeholder="Enter your password"
+                    style={styles.inputBox}
+                    secureTextEntry
+                  />
+                </View>
+                <Icon
+                  name='eye-off'
+                  size={20}
+                  color="black"
+                />
+              </View>
+            </View>
+            <TouchableOpacity style={{ flexDirection: 'row', backgroundColor: '#16d916ff', height: 50, justifyContent: 'center', alignItems: 'center', borderRadius: 50, marginTop: 20 }} onPress={() => alert("Logged in Successfully")}>
+              <Text style={{ fontSize: 18, color: "white", fontWeight: 600 }} >
+                Sign In
+              </Text>
+
+              <Icon
+                name="arrow-forward"
+                size={20}
+                style={{ marginLeft: 10 }}
+                color="white"
+              />
+            </TouchableOpacity>
+          </View>
+
+          <View style={{ marginTop: 20, flexDirection: "row", justifyContent: "center" }}>
+            <Icon
+              name='logo-facebook'
+              size={40}
+              color="black"
+            />
+            <Icon
+              name='logo-google'
+              size={40}
+              color="black"
+              style={{ marginLeft: 20 }} />
+            <Icon
+              name='logo-instagram'
+              size={40}
+              color="black"
+              style={{ marginLeft: 20 }} />
+          </View>
+          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', marginTop: 40, }}>
+            <Text>
+              Don't have an account?
+              <Text style={{ color: 'green', fontWeight: 'bold' }}>Sign up</Text>
+            </Text>
+          </View>
+          <View style={{ marginTop: 4, flexDirection: 'row', justifyContent: 'center', alignItems: 'center', }}>
+            <Text style={{ color: 'green', fontWeight: 'bold' }}>Fogot your password</Text>
+          </View>
+        </ScrollView>
+
+      </KeyboardAvoidingView>
+    </SafeAreaView>
   );
-}
-
-export default function HomeScreen() {
-  return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
-
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
-
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
-
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
-  );
-}
+};
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    margin: 20
+  },
+  contentContainerStyle: {
+    flexGrow: 1,
+    paddingBottom: 40,
+  },
+  logoContainer: {
+    flexDirection: 'column',
     justifyContent: 'center',
+    alignItems: 'center'
+  },
+  inputContainer: {
     flexDirection: 'row',
-  },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
     alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
+    borderWidth: 1,
+    borderColor: '#40e424ff',
+    borderRadius: 10,
+    paddingHorizontal: 10,
+    marginTop: 10,
   },
-  heroSection: {
+  passwordContainer: {
+    flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
+    justifyContent: 'space-between',
+    borderWidth: 1,
+    borderColor: '#17ba30ff',
+    borderRadius: 10,
+    paddingHorizontal: 10,
+    marginTop: 10,
   },
   title: {
-    textAlign: 'center',
+    fontSize: 35,
+    fontWeight: "bold"
   },
-  code: {
-    textTransform: 'uppercase',
+  subtitle: {
+    fontSize: 15,
+    marginTop: 10,
+    color: "gray",
+
   },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+  inputBox: {
+    height: 50,
+    padding: 10,
+    cursor: 'pointer'
   },
+  button: {
+
+  }
 });
+export default App;
